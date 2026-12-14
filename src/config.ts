@@ -4,8 +4,8 @@ export const SITE = {
   url: process.env.SITE_URL || 'https://cindymateus.com',
     booking: 'https://cal.com/cindymateus/initial-consultation', // booking link (Cal.com)
   email: 'hello@cindymateus.com',
-  instagram: '@cindymatuesweb', // TODO confirm spelling (matues vs mateus)
-  instagramUrl: 'https://www.instagram.com/cindymatuesweb/',
+  instagram: '@cindymateusweb',
+  instagramUrl: 'https://www.instagram.com/cindymateusweb/',
   tiktok: '@cindy.mateus.digital',
   tiktokUrl: 'https://www.tiktok.com/@cindy.mateus.digital',
   year: 2026,
