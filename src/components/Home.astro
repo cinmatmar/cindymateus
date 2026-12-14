@@ -1,0 +1,96 @@
+---
+import { Picture } from 'astro:assets';
+import hero from '../assets/hero.png';
+import desk from '../assets/desk.png';
+import about from '../assets/about.png';
+import { SITE } from '../config';
+import { dicts, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = dicts[Astro.props.lang];
+const book = SITE.booking;
+---
+<section class="hero">
+  <Picture src={hero} alt={t.hero.alt} class="hero-img" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[640, 960, 1280, 1536]} sizes="(max-width: 980px) 100vw, 1100px" loading="eager" fetchpriority="high" quality={80} />
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow eyebrow-hero">{t.hero.eyebrow}<span class="rule"></span></div>
+      <h1>{t.hero.h1}</h1>
+      <p class="lead">{t.hero.text}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={book} target="_blank" rel="noopener">{t.hero.cta}</a>
+        <a class="link-strong" href="#help">{t.hero.secondary}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sage">
+  <div class="wrap band-grid">
+    <div class="band-col"><h2 class="band-title">{t.person.band}</h2></div>
+    <div class="band-col band-col-text"><p>{t.person.bandText}</p></div>
+  </div>
+</section>
+
+<section class="wrap recognize">
+  <h2>{t.person.h2}</h2>
+  <ul class="checks">{t.person.items.map((i) => <li>{i}</li>)}</ul>
+  <p class="closing">{t.person.closing}</p>
+</section>
+
+<section id="help" class="soft">
+  <div class="wrap help">
+    <div class="help-head">
+      <div class="help-head-l">
+        <div class="eyebrow">{t.help.eyebrow}<span class="rule"></span></div>
+        <h2 class="h2-lg">{t.help.h2}</h2>
+      </div>
+      <div class="help-head-r"><p>{t.help.text}</p></div>
+    </div>
+    <div class="pillars">
+      {t.help.pillars.map((p) => (
+        <div class="pillar"><h3>{p.title}</h3><p>{p.text}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="wrap approach">
+  <div class="approach-l"><h2>{t.approach.h2}</h2></div>
+  <div class="approach-r">{t.approach.paragraphs.map((p) => <p>{p}</p>)}</div>
+</section>
+
+<section id="consult" class="split soft">
+  <div class="split-text">
+    <div class="eyebrow">{t.consult.eyebrow}<span class="rule"></span></div>
+    <h2>{t.consult.h2}</h2>
+    <div class="offers">
+      {t.consult.items.map((i) => (
+        <div class="offer"><h3>{i.title}</h3><div class="dur">{i.duration}</div><p>{i.text}</p></div>
+      ))}
+    </div>
+    <div class="price">{t.consult.note}</div>
+    <div class="small">{t.consult.small}</div>
+  </div>
+  <div class="split-img">
+    <Picture src={desk} alt={t.consult.alt} class="cover" style="object-position:45% 60%" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 800, 1200]} sizes="(max-width: 980px) 100vw, 40vw" quality={78} />
+  </div>
+</section>
+
+<section id="about" class="split split-about">
+  <div class="split-img">
+    <Picture src={about} alt={t.about.alt} class="cover" style="object-position:50% 15%" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 800, 1182]} sizes="(max-width: 980px) 100vw, 40vw" quality={78} />
+  </div>
+  <div class="split-text">
+    <div class="eyebrow">{t.about.eyebrow}<span class="rule"></span></div>
+    <h2>{t.about.h2}</h2>
+    {t.about.paragraphs.map((p) => <p>{p}</p>)}
+  </div>
+</section>
+
+<section class="band band-terracotta">
+  <div class="wrap cta">
+    <h2>{t.cta.h2}</h2>
+    <p>{t.cta.text}</p>
+    <a class="btn btn-outline-light" href={book} target="_blank" rel="noopener">{t.cta.button}</a>
+  </div>
+</section>

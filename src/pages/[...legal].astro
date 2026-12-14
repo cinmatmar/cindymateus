@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGS, dicts, legalPath, home, type Lang, type LegalKey } from '../i18n';
+import { legal } from '../i18n/legal';
+
+export function getStaticPaths() {
+  const keys: LegalKey[] = ['privacy', 'notice', 'cookies'];
+  return LANGS.flatMap((lang) =>
+    keys.map((key) => ({
+      params: { legal: legalPath(lang, key).slice(1, -1) },
+      props: { lang, key },
+    })),
+  );
+}
+const { lang, key } = Astro.props as { lang: Lang; key: LegalKey };
+const page = legal[lang][key];
+const paths = Object.fromEntries(LANGS.map((l) => [l, legalPath(l, key)])) as Record<Lang, string>;
+---
+<Base lang={lang} paths={paths} title={`${page.title} | Cindy Mateus`} description={page.title} noindexPage>
+  <article class="wrap legal">
+    <h1>{page.title}</h1>
+    {page.blocks.map((b) => (
+      <>
+        {b.h && <h2>{b.h}</h2>}
+        {b.p && b.p.map((p) => <p>{p}</p>)}
+        {b.ul && <ul>{b.ul.map((li) => <li>{li}</li>)}</ul>}
+      </>
+    ))}
+    <p><a href={home(lang)}>← {dicts[lang].nav.home}</a></p>
+  </article>
+</Base>

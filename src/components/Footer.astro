@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { SITE } from '../config';
+import { dicts, home, legalPath, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dicts[lang];
+const h = home(lang);
+const logoMask = await getImage({ src: logo, width: 600, format: 'png' });
+---
+<footer id="contact" class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="logo-footer" role="img" aria-label="Cindy Mateus" style={`-webkit-mask-image:url(${logoMask.src});mask-image:url(${logoMask.src})`}></div>
+      <div class="tagline">{t.footer.tagline}</div>
+      <div>{t.footer.sub}</div>
+    </div>
+    <div class="footer-col">
+      <div class="col-title">{t.footer.explore}</div>
+      <a href={`${h}#about`}>{t.nav.about}</a>
+      <a href={`${h}#help`}>{t.nav.help}</a>
+      <a href={`${h}#consult`}>{t.nav.consult}</a>
+      <a href={SITE.booking} target="_blank" rel="noopener">{t.nav.book}</a>
+    </div>
+    <div class="footer-col">
+      <div class="col-title">{t.footer.contact}</div>
+      <div class="footer-line">{SITE.email.startsWith('[') ? SITE.email : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}</div>
+      <a href={SITE.instagramUrl} target="_blank" rel="noopener">Instagram {SITE.instagram}</a>
+      <a href={SITE.tiktokUrl} target="_blank" rel="noopener">TikTok {SITE.tiktok}</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <div>© {SITE.year} Cindy Mateus</div>
+    <div class="legal-links">
+      <a href={legalPath(lang, 'privacy')}>{t.footer.legal.privacy}</a>
+      <a href={legalPath(lang, 'notice')}>{t.footer.legal.notice}</a>
+      <a href={legalPath(lang, 'cookies')}>{t.footer.legal.cookies}</a>
+    </div>
+  </div>
+</footer>

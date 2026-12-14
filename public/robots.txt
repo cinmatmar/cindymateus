@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cindymateus.com/sitemap-index.xml

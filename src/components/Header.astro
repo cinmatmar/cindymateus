@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { SITE } from '../config';
+import { LANGS, dicts, htmlLang, home, type Lang } from '../i18n';
+interface Props { lang: Lang; paths: Record<Lang, string> }
+const { lang, paths } = Astro.props;
+const t = dicts[lang].nav;
+const h = home(lang);
+const links = [
+  { href: `${h}#about`, label: t.about },
+  { href: `${h}#help`, label: t.help },
+  { href: `${h}#consult`, label: t.consult },
+  { href: `${h}#contact`, label: t.contact },
+];
+---
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href={h} aria-label={t.home}><Image src={logo} alt="Cindy Mateus" class="logo" width={300} densities={[1, 2]} loading="eager" /></a>
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="sr-only">{t.menu}</span>
+    </button>
+    <div class="menu" id="site-menu" data-menu>
+      <nav aria-label="Main">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="menu-actions">
+        <div class="langs" role="group" aria-label={t.langLabel}>
+          {LANGS.map((l) => (
+            <a href={paths[l]} lang={htmlLang[l]} hreflang={htmlLang[l]} aria-current={l === lang ? 'true' : undefined} class={l === lang ? 'on' : ''}>{dicts[l].label}</a>
+          ))}
+        </div>
+        <a class="btn btn-primary" href={SITE.booking} target="_blank" rel="noopener">{t.book}</a>
+      </div>
+    </div>
+  </div>
+</header>
