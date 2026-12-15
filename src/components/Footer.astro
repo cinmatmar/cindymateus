@@ -36,7 +36,7 @@ const logoMask = await getImage({ src: logo, width: 600, format: 'png' });
       <a href={legalPath(lang, 'privacy')}>{t.footer.legal.privacy}</a>
       <a href={legalPath(lang, 'notice')}>{t.footer.legal.notice}</a>
       <a href={legalPath(lang, 'cookies')}>{t.footer.legal.cookies}</a>
-      <a href="#cookie-settings" data-cookie-settings hidden>{t.footer.cookieSettings}</a>
+      {!SITE.noindex && <a href="#cookie-settings" data-cookie-settings hidden>{t.footer.cookieSettings}</a>}
     </div>
   </div>
 </footer>

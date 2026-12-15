@@ -14,5 +14,11 @@ export const legalSlugs: Record<Lang, Record<LegalKey, string>> = {
   pt: { privacy: 'politica-de-privacidade', notice: 'aviso-legal', cookies: 'cookies' },
 };
 
-export const home = (l: Lang) => (l === 'en' ? '/' : `/${l}/`);
-export const legalPath = (l: Lang, k: LegalKey) => `${home(l) === '/' ? '/' : home(l)}${legalSlugs[l][k]}/`;
+// BASE_URL is '/' on the live site; a subfolder only for private preview builds.
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+export const withBase = (p: string) => BASE + p;
+const rawHome = (l: Lang) => (l === 'en' ? '/' : `/${l}/`);
+/** Route without the base (used by getStaticPaths). */
+export const legalRoute = (l: Lang, k: LegalKey) => `${rawHome(l)}${legalSlugs[l][k]}/`;
+export const home = (l: Lang) => withBase(rawHome(l));
+export const legalPath = (l: Lang, k: LegalKey) => withBase(legalRoute(l, k));

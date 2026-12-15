@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { LANGS, dicts, legalPath, home, type Lang, type LegalKey } from '../i18n';
+import { LANGS, dicts, legalPath, legalRoute, home, type Lang, type LegalKey } from '../i18n';
 import { legal } from '../i18n/legal';
 
 export function getStaticPaths() {
   const keys: LegalKey[] = ['privacy', 'notice', 'cookies'];
   return LANGS.flatMap((lang) =>
     keys.map((key) => ({
-      params: { legal: legalPath(lang, key).slice(1, -1) },
+      params: { legal: legalRoute(lang, key).slice(1, -1) },
       props: { lang, key },
     })),
   );

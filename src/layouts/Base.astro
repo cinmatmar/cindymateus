@@ -8,7 +8,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/hero.png';
 import { SITE } from '../config';
-import { LANGS, dicts, htmlLang, home, type Lang } from '../i18n';
+import { LANGS, dicts, htmlLang, home, withBase, type Lang } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
@@ -86,11 +86,11 @@ const schema = noindexPage
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={abs(og.src)} />
     <meta name="twitter:image:alt" content={ogAlt} />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={withBase('/icon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -98,7 +98,7 @@ const schema = noindexPage
     <Header lang={lang} paths={paths} />
     <main id="main"><slot /></main>
     <Footer lang={lang} />
-    <Consent lang={lang} />
+    {!SITE.noindex && <Consent lang={lang} />}
     <script is:inline>
       (function () {
         var b = document.querySelector('[data-menu-btn]');

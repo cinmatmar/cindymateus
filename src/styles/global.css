@@ -88,6 +88,13 @@ h2 { font-size: 40px; }
 @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .js .menu.open { animation: none; } }
 
+/* Translucent header over the hero (home pages only) */
+:root { --header-alpha: .3; }
+body:has(.hero) .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 50; background: none; }
+body:has(.hero) .site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, var(--header-alpha)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body:has(.hero) .hero { padding-top: 92px; }
+.menu-open .consent { display: none; }
+
 /* Hero */
 .hero { position: relative; overflow: hidden; background: var(--wall); }
 .hero-img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }

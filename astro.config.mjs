@@ -3,6 +3,8 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: process.env.SITE_URL || 'https://cindymateus.com',
+  // Only set for private preview builds in a subfolder (e.g. /preview-header). Live build uses '/'.
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
