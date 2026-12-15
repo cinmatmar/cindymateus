@@ -1,0 +1,85 @@
+---
+import { SITE } from '../config';
+import { dicts, legalPath, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = dicts[lang].consent;
+---
+<div class="consent" data-consent role="region" aria-label={c.label} hidden>
+  <div class="consent-inner">
+    <div class="consent-copy">
+      <strong>{c.title}</strong>
+      <p>{c.text} <a href={legalPath(lang, 'cookies')}>{c.more}</a></p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-primary" data-consent-accept>{c.accept}</button>
+      <button type="button" class="btn btn-primary" data-consent-decline>{c.decline}</button>
+    </div>
+  </div>
+</div>
+<script is:inline define:vars={{ gaId: SITE.gaId }}>
+  (function () {
+    var KEY = 'cm_consent';
+    var MAX_AGE = 180 * 24 * 3600 * 1000; // ask again after 6 months
+    var banner = document.querySelector('[data-consent]');
+    var openers = document.querySelectorAll('[data-cookie-settings]');
+    var loaded = false;
+
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY));
+        if (v && (v.value === 'granted' || v.value === 'denied') && Date.now() - v.t < MAX_AGE) return v.value;
+      } catch (e) {}
+      return null;
+    }
+    function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ value: v, t: Date.now() })); } catch (e) {} }
+
+    function loadGA() {
+      if (loaded) return;
+      loaded = true;
+      window['ga-disable-' + gaId] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      gtag('js', new Date());
+      gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+    }
+    function clearGA() {
+      window['ga-disable-' + gaId] = true;
+      var host = location.hostname.split('.');
+      var domains = ['', location.hostname, '.' + host.slice(-2).join('.')];
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid') {
+          domains.forEach(function (d) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    }
+    function show() { banner.hidden = false; }
+    function hide() { banner.hidden = true; }
+
+    var state = read();
+    if (state === 'granted') loadGA();
+    else if (state === null) show();
+    if (state !== null) openers.forEach(function (o) { o.hidden = false; });
+    // Always show the settings link so the choice can be changed at any time.
+    openers.forEach(function (o) {
+      o.hidden = false;
+      o.addEventListener('click', function (e) { e.preventDefault(); show(); banner.querySelector('button').focus(); });
+    });
+
+    banner.querySelector('[data-consent-accept]').addEventListener('click', function () {
+      save('granted'); hide(); loadGA();
+    });
+    banner.querySelector('[data-consent-decline]').addEventListener('click', function () {
+      save('denied'); hide(); clearGA();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !banner.hidden && read() !== null) hide(); });
+  })();
+</script>

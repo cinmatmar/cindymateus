@@ -9,6 +9,8 @@ export const SITE = {
   tiktok: '@cindy.mateus.digital',
   tiktokUrl: 'https://www.tiktok.com/@cindy.mateus.digital',
   year: 2026,
+  // Google Analytics 4. Loaded only after the visitor accepts cookies.
+  gaId: 'G-HMMXB4K88W',
   // Staging builds set PUBLIC_NOINDEX=1 so search engines ignore them.
   noindex: process.env.PUBLIC_NOINDEX === '1',
 };

@@ -177,3 +177,13 @@ h2 { font-size: 40px; }
 .legal h1 { font-size: 44px; }
 .legal h2 { font-size: 26px; margin-top: 16px; }
 .legal ul { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+
+/* Cookie consent banner */
+.consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90; background: var(--light); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 8px 30px rgba(43, 32, 29, 0.18); max-width: 880px; margin: 0 auto; }
+.consent[hidden] { display: none; }
+.consent-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 20px 24px; }
+.consent-copy { flex: 1 1 360px; font-size: 15px; line-height: 1.55; }
+.consent-copy strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--burgundy); margin-bottom: 4px; }
+.consent-actions { display: flex; gap: 12px; flex: 0 0 auto; }
+.consent-actions .btn { min-height: 46px; padding: 0 26px; cursor: pointer; font-family: inherit; }
+@media (max-width: 600px) { .consent-actions { width: 100%; } .consent-actions .btn { flex: 1; width: auto; padding: 0 12px; } }

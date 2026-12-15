@@ -11,6 +11,7 @@ import { SITE } from '../config';
 import { LANGS, dicts, htmlLang, home, type Lang } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
 
 interface Props {
   lang: Lang;
@@ -27,6 +28,35 @@ const pageDesc = description ?? t.meta.description;
 const abs = (p: string) => new URL(p, SITE.url).href;
 const og = await getImage({ src: heroImg, width: 1200, height: 630, fit: 'cover', position: 'right', format: 'jpg' });
 const robots = SITE.noindex || noindexPage ? 'noindex, nofollow' : 'index, follow';
+const ogAlt = t.hero.alt;
+const sameAs = [SITE.instagramUrl, SITE.tiktokUrl];
+// Structured data on the indexable home pages only (legal pages are noindex).
+const schema = noindexPage
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE.url}/#website`,
+          url: SITE.url + '/',
+          name: SITE.name,
+          inLanguage: LANGS.map((l) => htmlLang[l]),
+        },
+        {
+          '@type': 'Person',
+          '@id': `${SITE.url}/#person`,
+          name: SITE.name,
+          url: abs(paths[lang]),
+          email: SITE.email,
+          image: abs(og.src),
+          jobTitle: t.hero.eyebrow,
+          description: pageDesc,
+          sameAs,
+          mainEntityOfPage: abs(paths[lang]),
+        },
+      ],
+    };
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -50,7 +80,14 @@ const robots = SITE.noindex || noindexPage ? 'noindex, nofollow' : 'index, follo
     <meta property="og:image" content={abs(og.src)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={abs(og.src)} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -61,6 +98,7 @@ const robots = SITE.noindex || noindexPage ? 'noindex, nofollow' : 'index, follo
     <Header lang={lang} paths={paths} />
     <main id="main"><slot /></main>
     <Footer lang={lang} />
+    <Consent lang={lang} />
     <script is:inline>
       (function () {
         var b = document.querySelector('[data-menu-btn]');

@@ -82,5 +82,14 @@ export const pt: Dict = {
     explore: 'Explorar',
     contact: 'Contacto',
     legal: { privacy: 'Política de Privacidade', notice: 'Aviso Legal', cookies: 'Cookies' },
+    cookieSettings: 'Definições de cookies',
+  },
+  consent: {
+    title: 'Cookies e privacidade',
+    text: 'Utilizo cookies do Google Analytics para perceber como este site é utilizado e melhorá-lo. Só são instalados se aceitar. Não são usados cookies publicitários.',
+    accept: 'Aceitar',
+    decline: 'Recusar',
+    more: 'Saber mais',
+    label: 'Consentimento de cookies',
   },
 };

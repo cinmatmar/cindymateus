@@ -80,6 +80,15 @@ export const en = {
     explore: 'Explore',
     contact: 'Contact',
     legal: { privacy: 'Privacy Policy', notice: 'Legal Notice', cookies: 'Cookies' },
+    cookieSettings: 'Cookie settings',
+  },
+  consent: {
+    title: 'Cookies and privacy',
+    text: 'I use Google Analytics cookies to understand how visitors use this site and improve it. They are only set if you accept. No advertising cookies are used.',
+    accept: 'Accept',
+    decline: 'Decline',
+    more: 'Read more',
+    label: 'Cookie consent',
   },
 };
 export type Dict = typeof en;
