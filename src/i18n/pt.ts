@@ -5,13 +5,13 @@ export const pt: Dict = {
   locale: 'pt_PT',
   label: 'PT',
   meta: {
-    title: 'Cindy Mateus | Psicologia empreendedora e liderança',
+    title: 'Cindy Mateus | Consultoria em liderança empreendedora',
     description:
       'Acompanhamento individual para empreendedores que querem superar limitações pessoais, decidir com mais clareza e liderar com confiança.',
   },
   nav: { about: 'Sobre', help: 'Como ajudo', consult: 'Consultas', contact: 'Contacto', book: 'Marcar uma consulta', menu: 'Menu', closeMenu: 'Fechar menu', langLabel: 'Idioma', skip: 'Saltar para o conteúdo', home: 'Cindy Mateus, página inicial' },
   hero: {
-    eyebrow: 'Psicologia empreendedora e liderança',
+    eyebrow: 'Consultoria em liderança empreendedora',
     h1: 'Comece por si para liderar um negócio mais forte.',
     text: 'Acompanhamento individual para empreendedores que querem superar limitações pessoais, decidir com mais clareza e liderar com confiança.',
     cta: 'Marcar a primeira consulta',
@@ -38,7 +38,7 @@ export const pt: Dict = {
     text: 'Um espaço individual e focado para ganhar perspetiva, enfrentar os seus desafios e avançar com intenção.',
     pillars: [
       { title: 'Mentalidade', text: 'Construa autoconfiança, questione crenças limitadoras e perceba os padrões que moldam a sua vida profissional.' },
-      { title: 'Psicologia', text: 'Explore as reações emocionais, o medo, a incerteza e a autossabotagem na realidade de gerir um negócio.' },
+      { title: 'Autoconhecimento', text: 'Explore as reações emocionais, o medo, a incerteza e a autossabotagem na realidade de gerir um negócio.' },
       { title: 'Liderança', text: 'Reforce a comunicação, a tomada de decisão, a responsabilidade, a delegação e a confiança para liderar os outros.' },
       { title: 'Desempenho', text: 'Ganhe consistência, disciplina e sentido de prioridades, e alinhe as suas ações com as suas ambições.' },
     ],
@@ -46,7 +46,7 @@ export const pt: Dict = {
   approach: {
     h2: 'Não há dois empreendedores iguais. Os desafios deles também não.',
     paragraphs: [
-      'Um desenvolvimento com significado começa por compreender a pessoa. Combino perspetivas da psicologia, trabalho de mentalidade, princípios de liderança e ação prática.',
+      'Um desenvolvimento com significado começa por compreender a pessoa. Combino a compreensão do comportamento humano, trabalho de mentalidade, princípios de liderança e ação prática.',
       'Em vez de conselhos genéricos, dedico tempo a perceber a sua realidade, a identificar o que mais importa e a ajudá-lo a encontrar um rumo que faça sentido para si.',
       'As nossas conversas são honestas, focadas e individuais. O objetivo não é apenas ver as coisas de outra forma, mas transformar essa consciência em mudanças reais nas suas decisões e no seu comportamento.',
     ],
@@ -66,7 +66,7 @@ export const pt: Dict = {
     eyebrow: 'Sobre a Cindy',
     h2: 'Um olhar prático e humano sobre o negócio e a liderança.',
     paragraphs: [
-      'Sou a Cindy Mateus, empreendedora e estratega, e dirijo a minha própria agência desde 2017. Pelo caminho, fui-me interessando cada vez mais pelo lado humano dos negócios: a psicologia por trás das decisões, a influência das crenças pessoais e os comportamentos que moldam o desempenho.',
+      'Sou a Cindy Mateus, empreendedora e estratega, e dirijo a minha própria agência desde 2017. Pelo caminho, fui-me interessando cada vez mais pelo lado humano dos negócios: o que move as nossas decisões, a influência das crenças pessoais e os comportamentos que moldam o desempenho.',
       'Acredito que compreender um negócio é compreender as pessoas que estão por trás dele. Dou valor a conversas honestas, a perspetivas individuais e a soluções práticas, em vez de fórmulas genéricas.',
     ],
     alt: 'Retrato de Cindy Mateus com uma camisa de cetim creme sobre fundo azul',
@@ -77,7 +77,7 @@ export const pt: Dict = {
     button: 'Marcar a primeira consulta',
   },
   footer: {
-    tagline: 'Psicologia empreendedora e liderança',
+    tagline: 'Consultoria em liderança empreendedora',
     sub: 'Consultas individuais, por marcação',
     explore: 'Explorar',
     contact: 'Contacto',

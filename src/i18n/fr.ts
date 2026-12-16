@@ -5,13 +5,13 @@ export const fr: Dict = {
   locale: 'fr_FR',
   label: 'FR',
   meta: {
-    title: 'Cindy Mateus | Psychologie entrepreneuriale & leadership',
+    title: 'Cindy Mateus | Conseil en leadership entrepreneurial',
     description:
       'Un accompagnement individuel pour les entrepreneurs qui veulent dépasser leurs limites personnelles, décider avec plus de clarté et diriger avec assurance.',
   },
   nav: { about: 'À propos', help: 'Mon accompagnement', consult: 'Consultations', contact: 'Contact', book: 'Réserver une consultation', menu: 'Menu', closeMenu: 'Fermer le menu', langLabel: 'Langue', skip: 'Aller au contenu', home: 'Cindy Mateus, accueil' },
   hero: {
-    eyebrow: 'Psychologie entrepreneuriale & leadership',
+    eyebrow: 'Conseil en leadership entrepreneurial',
     h1: 'Mieux vous diriger pour mieux diriger votre entreprise.',
     text: 'Un accompagnement individuel pour les entrepreneurs qui veulent dépasser leurs limites personnelles, décider avec plus de clarté et diriger avec assurance.',
     cta: 'Réserver une première consultation',
@@ -38,7 +38,7 @@ export const fr: Dict = {
     text: 'Un espace individuel et ciblé pour prendre du recul, aborder vos difficultés et avancer avec intention.',
     pillars: [
       { title: 'État d’esprit', text: 'Développer la confiance en soi, remettre en question les croyances limitantes et comprendre les schémas qui façonnent votre vie professionnelle.' },
-      { title: 'Psychologie', text: 'Explorer les réactions émotionnelles, la peur, l’incertitude et l’autosabotage dans le quotidien réel d’un dirigeant.' },
+      { title: 'Connaissance de soi', text: 'Explorer les réactions émotionnelles, la peur, l’incertitude et l’autosabotage dans le quotidien réel d’un dirigeant.' },
       { title: 'Leadership', text: 'Renforcer la communication, la prise de décision, le sens des responsabilités, la délégation et l’assurance nécessaire pour guider les autres.' },
       { title: 'Performance', text: 'Gagner en régularité, en discipline et en sens des priorités, et aligner vos actions sur vos ambitions.' },
     ],
@@ -46,7 +46,7 @@ export const fr: Dict = {
   approach: {
     h2: 'Chaque entrepreneur est unique. Ses défis aussi.',
     paragraphs: [
-      'Un développement qui compte commence par la compréhension de la personne. J’associe regards psychologiques, travail sur l’état d’esprit, principes de leadership et passage à l’action.',
+      'Un développement qui compte commence par la compréhension de la personne. J’associe compréhension du comportement humain, travail sur l’état d’esprit, principes de leadership et passage à l’action.',
       'Pas de conseils génériques : je prends le temps de comprendre votre situation, de repérer ce qui compte vraiment et de vous aider à trouver une direction qui a du sens pour vous.',
       'Nos échanges sont sincères, ciblés et individuels. L’objectif n’est pas seulement de voir les choses autrement, mais de transformer cette prise de conscience en changements concrets dans vos décisions et vos comportements.',
     ],
@@ -66,7 +66,7 @@ export const fr: Dict = {
     eyebrow: 'À propos de Cindy',
     h2: 'Un regard concret et humain sur l’entreprise et le leadership.',
     paragraphs: [
-      'Je suis Cindy Mateus, entrepreneure et stratège, à la tête de ma propre agence depuis 2017. Au fil des années, je me suis passionnée pour la dimension humaine de l’entreprise : la psychologie derrière les décisions, le poids des croyances personnelles et les comportements qui font la performance.',
+      'Je suis Cindy Mateus, entrepreneure et stratège, à la tête de ma propre agence depuis 2017. Au fil des années, je me suis passionnée pour la dimension humaine de l’entreprise : ce qui guide nos décisions, le poids des croyances personnelles et les comportements qui font la performance.',
       'Je crois que comprendre une entreprise, c’est comprendre les personnes qui la portent. Je privilégie les échanges sincères, les points de vue individuels et les solutions concrètes plutôt que les recettes toutes faites.',
     ],
     alt: 'Portrait de Cindy Mateus en chemise de satin crème sur fond bleu',
@@ -77,7 +77,7 @@ export const fr: Dict = {
     button: 'Réserver une première consultation',
   },
   footer: {
-    tagline: 'Psychologie entrepreneuriale & leadership',
+    tagline: 'Conseil en leadership entrepreneurial',
     sub: 'Consultations individuelles, sur rendez-vous',
     explore: 'Explorer',
     contact: 'Contact',

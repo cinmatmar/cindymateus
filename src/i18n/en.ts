@@ -3,13 +3,13 @@ export const en = {
   locale: 'en_GB',
   label: 'EN',
   meta: {
-    title: 'Cindy Mateus | Entrepreneurial Psychology & Leadership',
+    title: 'Cindy Mateus | Entrepreneurial Leadership Consulting',
     description:
       'One-to-one guidance for entrepreneurs who want to overcome personal limitations, make clearer decisions and lead with confidence.',
   },
   nav: { about: 'About', help: 'How I Help', consult: 'Consultations', contact: 'Contact', book: 'Book a Consultation', menu: 'Menu', closeMenu: 'Close menu', langLabel: 'Language', skip: 'Skip to content', home: 'Cindy Mateus, home' },
   hero: {
-    eyebrow: 'Entrepreneurial Psychology & Leadership',
+    eyebrow: 'Entrepreneurial Leadership Consulting',
     h1: 'Lead yourself to lead a stronger business.',
     text: 'One-to-one guidance for entrepreneurs who want to overcome personal limitations, make clearer decisions and lead with confidence.',
     cta: 'Book an Initial Consultation',
@@ -36,7 +36,7 @@ export const en = {
     text: 'A focused, individual space to gain perspective, address your challenges and move forward with intention.',
     pillars: [
       { title: 'Mindset', text: 'Build self-confidence and self-trust, question limiting beliefs and understand the patterns that shape your professional life.' },
-      { title: 'Psychology', text: 'Explore emotional responses, fear, uncertainty and self-sabotage in the reality of running a business.' },
+      { title: 'Self-awareness', text: 'Explore emotional responses, fear, uncertainty and self-sabotage in the reality of running a business.' },
       { title: 'Leadership', text: 'Strengthen communication, decision-making, accountability, delegation and the confidence to lead others.' },
       { title: 'Performance', text: 'Improve consistency, discipline and prioritization, and align your actions with your ambitions.' },
     ],
@@ -44,7 +44,7 @@ export const en = {
   approach: {
     h2: 'No two entrepreneurs are the same. Neither are their challenges.',
     paragraphs: [
-      'Meaningful development starts with understanding the individual. I combine psychological perspectives, mindset development, leadership principles and practical action.',
+      'Meaningful development starts with understanding the individual. I combine an understanding of human behaviour, mindset development, leadership principles and practical action.',
       'Instead of generic advice, I take the time to understand your circumstances, identify what matters most and help you find a direction that makes sense for you.',
       'Our conversations are honest, focused and individual. The goal is not only to see things differently, but to turn that awareness into real changes in your decisions and behaviour.',
     ],
@@ -64,7 +64,7 @@ export const en = {
     eyebrow: 'About Cindy',
     h2: 'A practical and human perspective on business and leadership.',
     paragraphs: [
-      'I’m Cindy Mateus, an entrepreneur and strategist, running my own agency since 2017. Along the way I became deeply interested in the human side of business: the psychology behind decisions, the influence of personal beliefs and the behaviours that shape performance.',
+      'I’m Cindy Mateus, an entrepreneur and strategist, running my own agency since 2017. Along the way I became deeply interested in the human side of business: what drives our decisions, the influence of personal beliefs and the behaviours that shape performance.',
       'I believe that understanding a business means understanding the people behind it. I value honest conversations, individual perspectives and practical solutions over generic formulas.',
     ],
     alt: 'Portrait of Cindy Mateus in a cream satin shirt against a blue backdrop',
@@ -75,7 +75,7 @@ export const en = {
     button: 'Book an Initial Consultation',
   },
   footer: {
-    tagline: 'Entrepreneurial Psychology & Leadership',
+    tagline: 'Entrepreneurial Leadership Consulting',
     sub: 'Individual consultations, by appointment',
     explore: 'Explore',
     contact: 'Contact',
